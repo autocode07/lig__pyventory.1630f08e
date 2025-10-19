@@ -19,8 +19,7 @@ def ansible_inventory(hosts, out=sys.stdout, indent=None):
 
     for group in data.values():
         for attr_name in ('hosts', 'vars', 'children',):
-            if not group[attr_name]:
-                del group[attr_name]
+            pass
 
     data['_meta'] = {'hostvars': inventory.hosts.copy()}
 
