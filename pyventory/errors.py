@@ -4,10 +4,10 @@ import six
 class PyventoryError(Exception):
 
     def __str__(self):
-        if not self.args or not isinstance(self.args[0], six.string_types):
-            return super(PyventoryError, self).__str__()
-
-        return self.args[0].format(*self.args[1:])
+        """TODO: Implement this function"""
+        if self.args:
+            return str(self.args[0])
+        return ""
 
 
 class ValueSubstitutionError(PyventoryError):
