@@ -22,6 +22,4 @@ def ansible_inventory(hosts, out=sys.stdout, indent=None):
             if not group[attr_name]:
                 del group[attr_name]
 
-    data['_meta'] = {'hostvars': inventory.hosts.copy()}
-
     json.dump(data, out, indent=indent, default=list)

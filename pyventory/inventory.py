@@ -19,33 +19,13 @@ class GroupData(object):
 class Inventory(object):
 
     def __init__(self, hosts):
-        self.groups = OrderedDict()
-        self.hosts = OrderedDict()
-
-        for name, host in sorted(hosts.items()):
-            self.add_host(name, host)
+        """TODO: Implement this function"""
+        pass
 
     def add_host(self, name, host):
-        if not isinstance(host, Asset):
-            return
-
-        self.hosts[name] = host._vars()
-        self.add_group(host.__class__)
-        self.groups[host._name()].hosts.add(name)
+        """TODO: Implement this function"""
+        pass
 
     def add_group(self, asset):
-        if asset._name() in self.groups:
-            return
-
-        for parent_asset in asset.__bases__:
-            # skip mixins
-            if not issubclass(parent_asset, Asset):
-                continue
-            # skip Asset itself and object
-            if parent_asset in (Asset, object,):
-                continue
-
-            self.add_group(parent_asset)
-            self.groups[parent_asset._name()].children.add(asset._name())
-
-        self.groups[asset._name()] = GroupData(vars=asset._cls_vars())
+        """TODO: Implement this function"""
+        pass
