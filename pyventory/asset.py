@@ -23,6 +23,7 @@ class Asset(object):
 
     @classmethod
     def _name(cls):
+        """TODO: Implement this function"""
         return cls.__name__
 
     @classmethod
