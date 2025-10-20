@@ -34,18 +34,7 @@ class Inventory(object):
         self.groups[host._name()].hosts.add(name)
 
     def add_group(self, asset):
-        if asset._name() in self.groups:
-            return
-
-        for parent_asset in asset.__bases__:
-            # skip mixins
-            if not issubclass(parent_asset, Asset):
-                continue
-            # skip Asset itself and object
-            if parent_asset in (Asset, object,):
-                continue
-
-            self.add_group(parent_asset)
-            self.groups[parent_asset._name()].children.add(asset._name())
-
-        self.groups[asset._name()] = GroupData(vars=asset._cls_vars())
+        """TODO: Implement this function"""
+        group_name = asset._name()
+        if group_name not in self.groups:
+            self.groups[group_name] = GroupData()
