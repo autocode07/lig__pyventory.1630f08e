@@ -11,8 +11,9 @@ __all__ = ['Asset']
 class Asset(object):
 
     def __init__(self, **kwargs):
-        for name, value in kwargs.items():
-            setattr(self, name, value)
+        """TODO: Implement this function"""
+        for key, value in kwargs.items():
+            setattr(self, key, value)
 
     def _vars(self):
         return self.__build_vars(self, strict_format=True)
